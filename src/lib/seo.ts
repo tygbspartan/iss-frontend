@@ -65,7 +65,7 @@ export function pageMetadata({
   title: string;
   description: string;
   path: string; // e.g. "/about" — "/" for the home page
-  /** Use `title` exactly as given, instead of adding "| ISS Nepal" after it. */
+  /** Use `title` exactly as given, instead of adding "| ISS Soundz Nepal" after it. */
   absoluteTitle?: boolean;
   /** A picture of this page's own (e.g. a service's photo) to show in link previews instead of the site-wide one. */
   image?: string;

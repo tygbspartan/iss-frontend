@@ -66,10 +66,10 @@ export async function generateMetadata({
   return pageMetadata({
     title: page > 1 ? `${name} – Page ${page}` : name,
     description: type
-      ? `${type.name} in Nepal produced by ISS Nepal — sound systems, stage lighting, LED screens and stage setups. See our recent work.`
+      ? `${type.name} in Nepal produced by ISS Soundz Nepal — sound systems, stage lighting, LED screens and stage setups. See our recent work.`
       : service
-        ? `${service.title} by ISS Nepal — browse the events we've delivered it for across Nepal.`
-        : "Concerts, award shows, weddings and corporate events across Nepal with sound, lighting, LED screens and stages by ISS Nepal — browse our recent work.",
+        ? `${service.title} by ISS Soundz Nepal — browse the events we've delivered it for across Nepal.`
+        : "Concerts, award shows, weddings and corporate events across Nepal with sound, lighting, LED screens and stages by ISS Soundz Nepal — browse our recent work.",
     path: listingHref({ type: type?.slug, service: service?.slug }, page),
   });
 }

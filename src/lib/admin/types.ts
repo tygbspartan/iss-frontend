@@ -79,7 +79,7 @@ export interface Blog extends Timestamps {
   description: string;
   content?: string; // omitted from list responses
   image: string;
-  author: string; // defaults to "ISS Nepal"
+  author: string; // defaults to "ISS Soundz Nepal"
   readTime: number; // minutes, defaults to 5
   isPublished: boolean;
   publishedAt: string | null;

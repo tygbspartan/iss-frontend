@@ -1,8 +1,10 @@
 // Public site content in one place: navigation, footer sitemap, contact
 // details and social links. Values marked PLACEHOLDER need the real ones.
 
-export const SITE_NAME = "ISS Nepal";
+export const SITE_NAME = "ISS Soundz Nepal";
 export const SITE_LEGAL_NAME = "International Sound Service";
+// Other names people search for the business by (structured data).
+export const SITE_OTHER_NAMES = ["ISS Soundz", "ISS Nepal", SITE_LEGAL_NAME];
 // The default meta description (home page, and any page without its own).
 // Search results show roughly the first 155 characters, so the key words —
 // what ISS supplies and where — come first.

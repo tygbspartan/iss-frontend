@@ -13,9 +13,9 @@ const pageNumber = (value: unknown) => Math.max(1, Number.parseInt(String(value 
 export async function generateMetadata({ searchParams }: PageProps<"/blogs">): Promise<Metadata> {
   const page = pageNumber((await searchParams).page);
   return pageMetadata({
-    title: page > 1 ? `Event Production Blog – Page ${page}` : "Event Production Blog – Sound, Lighting & Stage Tips",
+    title: page > 1 ? `Event Production Blog – Page ${page}` : "Event Production Blog – Sound & Lighting Tips",
     description:
-      "Stories, guides and behind-the-scenes from ISS Nepal's sound, lighting and stage crew — ideas for planning concerts, weddings and events in Nepal.",
+      "Stories, guides and behind-the-scenes from ISS Soundz Nepal's sound, lighting and stage crew — ideas for planning concerts, weddings and events in Nepal.",
     path: page > 1 ? `/blogs?page=${page}` : "/blogs",
   });
 }

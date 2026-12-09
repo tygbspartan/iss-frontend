@@ -8,7 +8,7 @@ import { SOCIALS } from "@/components/site/socials";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us – Book Sound, Lighting & Stage for Your Event",
+  title: "Contact Us – Book Your Event in Nepal",
   description:
     "Get a quote for sound system, lighting, LED screen, stage and fireworks hire anywhere in Nepal. Call +977 9802375115 or visit ISS BASE, Chyasal, Lalitpur.",
   path: "/contact",

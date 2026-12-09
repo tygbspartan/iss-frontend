@@ -55,7 +55,7 @@ function QuoteCard({ className = "" }: { className?: string }) {
   );
 }
 
-// "Why Choose Us?" — the numbers behind ISS Nepal, beside a quote that says it
+// "Why Choose Us?" — the numbers behind ISS Soundz Nepal, beside a quote that says it
 // in words. It's as tall as its content, with the same spacing above and below
 // as the other home page sections. Desktop, left to right: the quote (wide),
 // two stacked stats, one tall stat. Phones and tablets: the quote, then the

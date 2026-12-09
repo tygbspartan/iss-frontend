@@ -9,7 +9,7 @@ import { UpcomingEvents } from "@/components/site/home/UpcomingEvents";
 import { getServices, getUpcomingEvents } from "@/lib/publicApi";
 import type { Service } from "@/lib/admin/types";
 import type { Metadata } from "next";
-import { BUSINESS, CONTACT, SITE_DESCRIPTION, SITE_LEGAL_NAME, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { BUSINESS, CONTACT, SITE_DESCRIPTION, SITE_NAME, SITE_OTHER_NAMES, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { pageMetadata, serviceSeo } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,12 +28,12 @@ function structuredData(services: Service[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": business } },
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, alternateName: SITE_OTHER_NAMES, url: SITE_URL, publisher: { "@id": business } },
       {
         "@type": "LocalBusiness",
         "@id": business,
         name: SITE_NAME,
-        alternateName: SITE_LEGAL_NAME,
+        alternateName: SITE_OTHER_NAMES,
         description: SITE_DESCRIPTION,
         url: SITE_URL,
         logo: `${SITE_URL}/icon.png`,

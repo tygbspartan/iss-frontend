@@ -6,9 +6,9 @@ import { TeamDepartments } from "@/components/site/TeamDepartments";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Team – Sound, Lighting & Stage Crew in Nepal",
+  title: "Our Team – Sound, Lighting & Stage Crew",
   description:
-    "Meet the founders, managers and crew behind ISS Nepal — the team that plans, rigs, mixes and lights events across Nepal.",
+    "Meet the founders, managers and crew behind ISS Soundz Nepal — the team that plans, rigs, mixes and lights events across Nepal.",
   path: "/teams",
 });
 

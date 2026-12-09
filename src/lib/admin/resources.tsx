@@ -227,8 +227,8 @@ export const blogsConfig: ResourceConfig<Blog> = {
       name: "author",
       label: "Author",
       type: "text",
-      placeholder: "ISS Nepal",
-      help: "Leave empty to use “ISS Nepal”.",
+      placeholder: "ISS Soundz Nepal",
+      help: "Leave empty to use “ISS Soundz Nepal”.",
     },
     {
       name: "readTime",
