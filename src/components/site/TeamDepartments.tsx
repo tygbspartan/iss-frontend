@@ -87,7 +87,7 @@ function MemberCard({ member, nameAs: Name }: { member: TeamMember; nameAs: "h3"
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={member.image}
-          alt=""
+          alt={`${member.name}, ${member.jobTitle} at ISS Nepal`}
           loading="lazy"
           draggable={false}
           className={`absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105 group-data-photo:scale-105 ${

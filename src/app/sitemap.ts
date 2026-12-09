@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getBlogs, getServices } from "@/lib/publicApi";
+import { getBlogs, getEventTypes, getServices } from "@/lib/publicApi";
 import { SITE_URL } from "@/lib/site";
 
 // Served at /sitemap.xml: the list of pages search engines should know about.
@@ -63,12 +63,27 @@ async function serviceEntries(): Promise<MetadataRoute.Sitemap> {
   }));
 }
 
+/** The Projects page filtered to each event type that has projects ("/projects?type=concerts"). */
+async function eventTypeEntries(): Promise<MetadataRoute.Sitemap> {
+  const types = await getEventTypes().catch((error: Error) => {
+    console.error("Sitemap: event types could not be loaded:", error.message);
+    return [];
+  });
+  return types
+    .filter((type) => (type._count?.projects ?? 0) > 0)
+    .map((type) => ({
+      url: `${SITE_URL}/projects?type=${encodeURIComponent(type.slug)}`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = PAGES.map(({ path, priority, changeFrequency }) => ({
     url: `${SITE_URL}${path === "/" ? "" : path}`,
     changeFrequency,
     priority,
   }));
-  const [services, blogs] = await Promise.all([serviceEntries(), blogEntries()]);
-  return [...pages, ...services, ...blogs];
+  const [services, types, blogs] = await Promise.all([serviceEntries(), eventTypeEntries(), blogEntries()]);
+  return [...pages, ...services, ...types, ...blogs];
 }

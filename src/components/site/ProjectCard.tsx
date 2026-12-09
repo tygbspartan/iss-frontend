@@ -24,7 +24,7 @@ export function ProjectCard({ title, image, description }: { title: string; imag
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image}
-          alt=""
+          alt={title}
           loading="lazy"
           className="size-full object-cover transition duration-500 group-hover:scale-105"
         />

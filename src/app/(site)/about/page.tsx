@@ -8,9 +8,9 @@ import { ScrollHint } from "@/components/site/ScrollHint";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us – Sound & Event Production in Nepal Since 1960",
   description:
-    "International Sound Service (ISS): a third-generation family business delivering audio-visual and event production across Nepal, with a story that began in 1960.",
+    "International Sound Service (ISS): a third-generation family business supplying sound, lighting, LED screens and stages for events all over Nepal since 1960.",
   path: "/about",
 });
 

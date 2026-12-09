@@ -6,26 +6,6 @@ import { SectionHeader } from "../PageHeader";
 // Nine posts, three by three, at every screen size.
 const POST_COUNT = 9;
 
-// DEVELOPMENT ONLY: stand-in tiles so the section can be seen before the
-// Instagram access token is set up. A production build never shows these.
-const SAMPLE_POSTS: InstagramPost[] = [
-  "/about/lakhe-dance.png",
-  "/about/champions.png",
-  "/about/concert.png",
-  "/hero-crowd.png",
-  "/about/concert.png",
-  "/about/lakhe-dance.png",
-  "/about/champions.png",
-  "/hero-crowd.png",
-  "/about/concert.png",
-].map((image, i) => ({
-  id: `sample-instagram-${i + 1}`,
-  image,
-  href: SOCIAL_LINKS.instagram,
-  caption: `Sample post ${i + 1} (shown only while developing)`,
-  isVideo: false,
-}));
-
 // "On The Feed": the newest posts from the company's Instagram, three across
 // and three rows down, in the same order as on the Instagram profile (so a
 // picture split across several posts lines up here too). Each tile opens its
@@ -33,18 +13,13 @@ const SAMPLE_POSTS: InstagramPost[] = [
 //
 // The posts come from the backend, which holds the Instagram access token and
 // keeps it renewed. If the backend has no token, or Instagram can't be
-// reached, the live site leaves the section out entirely; while developing,
-// sample tiles stand in until a token is set up.
+// reached, the section is left out entirely.
 export async function InstagramFeed() {
   let posts: InstagramPost[] = [];
-  let configured = false;
   try {
-    ({ posts, configured } = await getInstagramFeed(POST_COUNT));
+    ({ posts } = await getInstagramFeed(POST_COUNT));
   } catch (error) {
     console.error("Instagram feed could not be loaded:", (error as Error).message);
-  }
-  if (posts.length === 0 && process.env.NODE_ENV === "development" && !configured) {
-    posts = SAMPLE_POSTS;
   }
   if (posts.length === 0) return null;
 

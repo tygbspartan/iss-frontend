@@ -103,7 +103,7 @@ export function TestimonialCarousel({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={testimonial.image}
-                        alt=""
+                        alt={testimonial.name}
                         loading="lazy"
                         className="size-12 shrink-0 rounded-full object-cover sm:size-14"
                       />

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CornerDownRight } from "lucide-react";
 import type { Service } from "@/lib/admin/types";
 import { getProjects, getServices } from "@/lib/publicApi";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, serviceSeo } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { DropIn } from "@/components/site/DropIn";
 import { GoldHeading } from "@/components/site/GoldHeading";
@@ -21,15 +21,15 @@ async function findService(slug: string): Promise<{ service?: Service; all: Serv
   return { service: all.find((item) => item.slug === slug), all };
 }
 
-// Search engines and link previews: the service's own name, description and photo.
+// Search engines and link previews: a search-worded title and description
+// ("Sound System Rental in Nepal", see SERVICE_SEO) and the service's photo.
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const { service } = await findService(slug);
   if (!service) return { title: "Service not found", robots: { index: false } };
 
-  const description =
-    service.description.length > 155 ? `${service.description.slice(0, 152).trimEnd()}…` : service.description;
-  return pageMetadata({ title: service.title, description, path: `/services/${service.slug}`, image: service.image });
+  const { title, description } = serviceSeo(service);
+  return pageMetadata({ title, description, path: `/services/${service.slug}`, image: service.image });
 }
 
 // One service: its name and description, a wide photo, what it includes (the
@@ -50,11 +50,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
+    serviceType: serviceSeo(service).title,
     description: service.description,
     image: service.image,
     url: `${SITE_URL}/services/${service.slug}`,
     areaServed: { "@type": "Country", name: "Nepal" },
-    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.png` },
+    // The business described on the home page (same @id).
+    provider: { "@type": "LocalBusiness", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
   };
 
   return (

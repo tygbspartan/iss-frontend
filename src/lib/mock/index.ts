@@ -1,6 +1,7 @@
 import type { Paginated } from "@/lib/redux/api";
+import type { Blog } from "@/lib/admin/types";
 import type { InstagramFeedData } from "@/lib/instagram";
-import { MOCK_BLOGS, MOCK_CLIENTS, MOCK_DEPARTMENTS, MOCK_EVENT_TYPES, MOCK_EVENTS, MOCK_INSTAGRAM, MOCK_PROJECTS, MOCK_SERVICES, MOCK_TEAM, MOCK_TESTIMONIALS } from "./data";
+import { MOCK_DEPARTMENTS, MOCK_EVENT_TYPES, MOCK_PROJECTS, MOCK_SERVICES, MOCK_TEAM } from "./data";
 
 export { USE_MOCK_DATA } from "./flag";
 
@@ -35,26 +36,22 @@ export function mockGet(path: string): unknown {
       );
       return paginate(matching, params);
     }
+    // No demo content for these: their sections stay hidden, like on the live
+    // site before anything is added in the admin.
     case "/api/blogs":
-      // Lists leave out the full article, like the real endpoint.
-      return paginate(
-        MOCK_BLOGS.map((blog) => ({ ...blog, content: undefined })),
-        params,
-      );
+      return paginate<Blog>([], params);
     case "/api/testimonials":
-      return MOCK_TESTIMONIALS;
     case "/api/clients":
-      return MOCK_CLIENTS;
     case "/api/upcoming-events":
-      return MOCK_EVENTS;
+      return [];
     case "/api/instagram":
-      return {
-        configured: true,
-        posts: MOCK_INSTAGRAM.slice(0, Number(params.get("limit")) || 9),
-      } satisfies InstagramFeedData;
+      return { configured: false, posts: [] } satisfies InstagramFeedData;
   }
   throw new Error(`No mock data for GET ${path}`);
 }
 
-/** One blog post with its article, or null — like GET /api/blogs/slug/:slug. */
-export const mockBlogBySlug = (slug: string) => MOCK_BLOGS.find((blog) => blog.slug === slug) ?? null;
+/** One blog post with its article, or null — like GET /api/blogs/slug/:slug. The demo has none. */
+export const mockBlogBySlug = (slug: string): Blog | null => {
+  void slug;
+  return null;
+};

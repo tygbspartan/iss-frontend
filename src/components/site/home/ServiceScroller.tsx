@@ -148,7 +148,7 @@ export function ServiceScroller({ services, header }: { services: ServiceItem[];
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={service.image}
-                alt=""
+                alt={service.title}
                 loading="lazy"
                 className="size-full object-cover transition duration-500 group-hover:scale-105"
               />

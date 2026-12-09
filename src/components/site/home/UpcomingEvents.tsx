@@ -274,7 +274,7 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={item.image}
-                  alt=""
+                  alt={item.name}
                   draggable={false}
                   loading={i === 0 ? "eager" : "lazy"}
                   className="size-full object-cover"

@@ -6,40 +6,79 @@ import { Testimonials } from "@/components/site/home/Testimonials";
 import { InstagramFeed } from "@/components/site/home/InstagramFeed";
 import { Clients } from "@/components/site/home/Clients";
 import { UpcomingEvents } from "@/components/site/home/UpcomingEvents";
-import { getUpcomingEvents } from "@/lib/publicApi";
+import { getServices, getUpcomingEvents } from "@/lib/publicApi";
+import type { Service } from "@/lib/admin/types";
 import type { Metadata } from "next";
-import { CONTACT, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
-import { pageMetadata } from "@/lib/seo";
+import { BUSINESS, CONTACT, SITE_DESCRIPTION, SITE_LEGAL_NAME, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { pageMetadata, serviceSeo } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${SITE_NAME} | Sound, Lighting & Stage Production in Nepal`,
+  title: `Sound System, Lighting & Stage Rental in Nepal | ${SITE_NAME}`,
   absoluteTitle: true,
   description: SITE_DESCRIPTION,
   path: "/",
 });
 
-// Structured data Google reads for the site name and logo in search results.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon.png`,
-      email: CONTACT.email,
-      telephone: CONTACT.phones[0].tel,
-      address: { "@type": "PostalAddress", streetAddress: CONTACT.address, addressCountry: "NP" },
-      sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.tiktok, SOCIAL_LINKS.facebook],
-    },
-  ],
-};
+// Structured data Google reads for search results: the site, and ISS as a
+// local business — what it does, where it is (ISS BASE on the map), its hours,
+// the parts of Nepal it serves, and its services — so it can show up for local
+// searches like "sound system rental in Nepal" and on Google Maps.
+function structuredData(services: Service[]) {
+  const business = `${SITE_URL}/#organization`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": business } },
+      {
+        "@type": "LocalBusiness",
+        "@id": business,
+        name: SITE_NAME,
+        alternateName: SITE_LEGAL_NAME,
+        description: SITE_DESCRIPTION,
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.png`,
+        image: `${SITE_URL}/opengraph-image.png`,
+        email: CONTACT.email,
+        telephone: CONTACT.phones.map((phone) => phone.tel),
+        foundingDate: BUSINESS.foundingYear,
+        address: { "@type": "PostalAddress", ...BUSINESS.address },
+        geo: { "@type": "GeoCoordinates", ...BUSINESS.geo },
+        hasMap: BUSINESS.mapUrl,
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          ...BUSINESS.hours,
+        },
+        areaServed: [
+          { "@type": "Country", name: "Nepal" },
+          ...BUSINESS.areaServed.map((name) => ({ "@type": "City", name })),
+        ],
+        knowsAbout: BUSINESS.knowsAbout,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Event production services",
+          itemListElement: services.map((service) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: serviceSeo(service).title,
+              url: `${SITE_URL}/services/${service.slug}`,
+            },
+          })),
+        },
+        sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.tiktok, SOCIAL_LINKS.facebook],
+      },
+    ],
+  };
+}
 
 export default async function HomePage() {
   // If there are none, or the backend can't be reached, the popup is left out.
-  const upcomingEvents = await getUpcomingEvents().catch(() => []);
+  const [upcomingEvents, services] = await Promise.all([
+    getUpcomingEvents().catch(() => []),
+    getServices().catch(() => []),
+  ]);
+  const jsonLd = structuredData(services);
 
   return (
     <>

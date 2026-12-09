@@ -58,14 +58,18 @@ export async function generateMetadata({
   const type = types.find((item) => item.slug === typeSlug);
   const service = services.find((item) => item.slug === serviceSlug);
 
-  const name = type ? type.name : service ? `${service.title} Projects` : "Projects";
+  const name = type
+    ? `${type.name} – Sound, Lighting & Stage in Nepal`
+    : service
+      ? `${service.title} Projects in Nepal`
+      : "Event Production Projects in Nepal";
   return pageMetadata({
     title: page > 1 ? `${name} – Page ${page}` : name,
     description: type
-      ? `${type.name} produced by ISS Nepal — the sound, lighting and stage production behind them.`
+      ? `${type.name} in Nepal produced by ISS Nepal — sound systems, stage lighting, LED screens and stage setups. See our recent work.`
       : service
         ? `${service.title} by ISS Nepal — browse the events we've delivered it for across Nepal.`
-        : "Concerts, award shows, conferences and corporate events produced by ISS Nepal — browse our recent sound, lighting and stage projects across Nepal.",
+        : "Concerts, award shows, weddings and corporate events across Nepal with sound, lighting, LED screens and stages by ISS Nepal — browse our recent work.",
     path: listingHref({ type: type?.slug, service: service?.slug }, page),
   });
 }

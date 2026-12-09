@@ -1511,26 +1511,6 @@
       }
     }
   ],
-  "events": [
-    {
-      "id": "288ee31b-5327-4e22-a0a0-ae8c4f38d057",
-      "name": "Indra Jatra Cultural Night",
-      "eventDate": "2026-12-05",
-      "image": "/demo/events/1793363060493-530d1ca9c9ed6fbe.png",
-      "isActive": true,
-      "createdAt": "2026-10-30T12:24:20.763Z",
-      "updatedAt": "2026-10-30T12:24:20.763Z"
-    },
-    {
-      "id": "94fb4297-1af8-443d-8fbe-a3570f96a992",
-      "name": "Inter-College Sports Finale",
-      "eventDate": "2027-01-16",
-      "image": "/demo/events/1793363060926-e39120db97f5a97d.png",
-      "isActive": true,
-      "createdAt": "2026-10-30T12:24:21.147Z",
-      "updatedAt": "2026-10-30T12:24:21.147Z"
-    }
-  ],
   "projects": [
     {
       "id": "db8861f8-785a-4247-bde5-4cfbbc2758d6",

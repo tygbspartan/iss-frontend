@@ -18,7 +18,7 @@ export function BlogCard({ blog, as: Title = "h2" }: { blog: Blog; as?: "h2" | "
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={blog.image}
-            alt=""
+            alt={blog.title}
             loading="lazy"
             className="size-full object-cover transition duration-500 group-hover:scale-105"
           />

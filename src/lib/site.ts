@@ -2,8 +2,45 @@
 // details and social links. Values marked PLACEHOLDER need the real ones.
 
 export const SITE_NAME = "ISS Nepal";
+export const SITE_LEGAL_NAME = "International Sound Service";
+// The default meta description (home page, and any page without its own).
+// Search results show roughly the first 155 characters, so the key words —
+// what ISS supplies and where — come first.
 export const SITE_DESCRIPTION =
-  "ISS Nepal provides professional sound, lighting and stage production for concerts, festivals, weddings and corporate events across Nepal — 25+ years on stage.";
+  "Sound systems, stage lighting, LED screens, stages, truss and fireworks for concerts, weddings and corporate events — anywhere in Nepal, since 1960.";
+
+// For search engines' business listing (structured data on the home page).
+export const BUSINESS = {
+  foundingYear: "1960",
+  // ISS BASE on Google Maps.
+  geo: { latitude: 27.6754864, longitude: 85.3359834 },
+  mapUrl: "https://www.google.com/maps?cid=17047349113510524575",
+  address: {
+    streetAddress: "ISS BASE, Chyasal",
+    addressLocality: "Lalitpur",
+    addressRegion: "Bagmati Province",
+    postalCode: "44700",
+    addressCountry: "NP",
+  },
+  // Office hours, every day of the week.
+  hours: { opens: "09:00", closes: "17:00" },
+  // Where ISS works: all of Nepal, with the main cities named so local searches match.
+  areaServed: ["Kathmandu", "Lalitpur", "Bhaktapur", "Pokhara", "Chitwan", "Butwal", "Biratnagar", "Dharan", "Birgunj", "Nepalgunj", "Dhangadhi"],
+  // The kinds of work ISS does, in the words people search with.
+  knowsAbout: [
+    "Sound system rental",
+    "PA system and line array rental",
+    "Stage lighting rental",
+    "LED screen rental",
+    "Stage setup",
+    "Truss and rigging",
+    "Fireworks and special effects",
+    "Concert production",
+    "Wedding sound and lighting",
+    "Corporate event production",
+    "Event technical planning",
+  ],
+};
 
 // Public origin of the website (no trailing slash). Used for absolute URLs in
 // link previews and Google's structured data — set it for production.

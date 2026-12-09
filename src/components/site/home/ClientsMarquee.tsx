@@ -28,7 +28,7 @@ function Cards({ clients, hidden = false }: { clients: MarqueeClient[]; hidden?:
           {/* Plain <img>: logos come from the backend's storage host, which
               next/image would need configured as a remote pattern. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={client.image} alt="" loading="lazy" draggable={false} className="max-h-[13vw] max-w-[70%] object-contain grayscale transition duration-500 group-hover:scale-110 group-hover:grayscale-0 sm:max-h-24 lg:max-h-28" />
+          <img src={client.image} alt={`${client.name} logo`} loading="lazy" draggable={false} className="max-h-[13vw] max-w-[70%] object-contain grayscale transition duration-500 group-hover:scale-110 group-hover:grayscale-0 sm:max-h-24 lg:max-h-28" />
           <p className="line-clamp-2 text-center font-poppins text-xs leading-tight text-[#B5B8C4] sm:text-base lg:text-lg">{client.name}</p>
         </li>
       ))}
